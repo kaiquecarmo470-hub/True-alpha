@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>TRUE ALPHA</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #0a0f2c, #1a0000);
+    color: white;
+}
+
+/* Tela de login */
+#login {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.login-box {
+    background: #111;
+    padding: 40px;
+    border-radius: 15px;
+    border: 2px solid red;
+    box-shadow: 0 0 20px blue;
+    text-align: center;
+}
+
+.login-box h1 {
+    color: red;
+    margin-bottom: 20px;
+}
+
+.login-box input {
+    padding: 10px;
+    width: 200px;
+    border: none;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    outline: none;
+}
+
+.login-box button {
+    padding: 10px 20px;
+    background: blue;
+    border: none;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.error {
+    color: red;
+    margin-top: 10px;
+}
+
+/* Interface */
+#interface {
+    display: none;
+    padding: 20px;
+}
+
+.title {
+    text-align: center;
+    font-size: 30px;
+    color: red;
+    margin-bottom: 20px;
+}
+
+.menu {
+    max-width: 300px;
+    margin: auto;
+}
+
+.btn {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 8px;
+    background: #222;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+    border: 1px solid blue;
+}
+
+.btn.active {
+    background: green;
+}
+
+.btn.big {
+    font-size: 18px;
+    padding: 18px;
+    background: red;
+}
+</style>
+</head>
+
+<body>
+
+<div id="login">
+    <div class="login-box">
+        <h1>LOGIN</h1>
+        <input type="text" id="key" placeholder="Digite a Key">
+        <br>
+        <button onclick="login()">Entrar</button>
+        <div class="error" id="error"></div>
+    </div>
+</div>
+
+<div id="interface">
+    <div class="title">TRUE MAX</div>
+
+    <div class="menu">
+        <button class="btn" onclick="toggle(this)">Ativar Auxílio Android</button>
+        <button class="btn" onclick="toggle(this)">Ativar Headtrick</button>
+        <button class="btn" onclick="toggle(this)">Ativar Mira Grudenta</button>
+        <button class="btn" onclick="toggle(this)">Puxar pra Cabeça</button>
+        <button class="btn" onclick="toggle(this)">Injetar no FF</button>
+
+        <button class="btn big" onclick="abrirFF()">ENTRAR NO FREE FIRE</button>
+    </div>
+</div>
+
+<script>
+function login() {
+    let key = document.getElementById("key").value;
+    let error = document.getElementById("error");
+
+    if (key === "MKTESTE") {
+        document.getElementById("login").style.display = "none";
+        document.getElementById("interface").style.display = "block";
+    } else {
+        error.innerText = "Key incorreta";
+    }
+}
+
+function toggle(btn) {
+    btn.classList.toggle("active");
+}
+
+function abrirFF() {
+    alert("Abrindo Free Fire...");
+    // Simulação (não abre o jogo de verdade)
+}
+</script>
+
+</body>
+</html>
